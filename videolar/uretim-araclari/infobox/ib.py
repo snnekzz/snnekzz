@@ -186,11 +186,11 @@ def hud(img, t, y=150):
         d.line([(cx - 11 * SS, cy), (cx - 3 * SS, cy + 9 * SS), (cx + 13 * SS, cy - 10 * SS)], fill=A(WHITE, a), width=5 * SS)
     img.alpha_composite(lay, (0, int(y * SS)))
 
-def finish(img, t, caption="mid"):
+def finish(img, t, caption="mid", cap_y=1180):
     """her karenin sonu: rozet/HUD, altyazı, filigran, küçültme, son kararma"""
     if HUD_ITEMS: hud(img, t)
     else: badges(img, t)
-    (caption_mid if caption == "mid" else caption_top)(img, t)
+    caption_mid(img, t, cap_y) if caption == "mid" else caption_top(img, t)
     brand.watermark(img, t, TOTAL)
     out = img.convert("RGB").resize((OW, OH), Image.LANCZOS)
     fade = 1 - prog(t, TOTAL - .4, .4)
