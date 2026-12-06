@@ -17,7 +17,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 15 Kız Kulesi | 2 |
 | 16 Sümela | 2 |
 | 17 Yerebatan | 2 |
-| **Sıradaki** | **3 – Ya olmasaydı?** |
+| 18 Boğaz Köprüsü olmasaydı | 3 |
+| **Sıradaki** | **4 – Ya gerçekleşseydi?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
