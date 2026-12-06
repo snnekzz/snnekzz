@@ -1,0 +1,26 @@
+# Bilinmeyenin Peşinde – Proje talimatları
+
+Kullanıcıyla her zaman Türkçe konuş.
+
+## Kalite rehberleri (öncelik sırasıyla)
+1. **INFOBOXTR_KALITE_REHBERI.md**: ana yönetmenlik ve kalite kılavuzu. Video üretim kararları buna göre alınır. ÖNCE KALİTE, SONRA OTOMASYON.
+2. **videolar/PROFESYONEL-KONTROL-LISTESI.md**: her videoda yayından önce geçilecek kontrol listesi.
+3. **videolar/STIL-REHBERI.md**: görsel stil, renk, altyazı ve ses kuralları.
+4. **videolar/YOL-HARITASI.md**: konu listesi, yayın kaydı, ölçümler.
+
+## Değişmez kurallar
+- Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
+- API anahtarlarını ekrana yazdırma ve dosyaya kaydetme.
+- Sessiz önizlemeyi nihai video gibi sunma. Başarısız bir üretimi başarılı diye raporlama.
+- Mevcut dosyaları incelemeden üzerlerine yazma. Kullanıcının bilgisayarındaki çalışan sistemleri (D:\AI-Studio, D:\OpenMontage) koru.
+- Referans kanalların içeriğini birebir kopyalama.
+
+## Mevcut üretim hattı (bulut)
+Harita motoru: `videolar/uretim-araclari/harita-motoru/`. İş akışı:
+1. Ses: EQ, ardından iki geçişli loudnorm (ln2.py, TP -2.2).
+2. Zamanlama: whisper kelime zamanlaması (words.py), ardından build_timing_words.py.
+3. Render: PIL ile, paralel parçalar hâlinde.
+4. Birleştirme: ffmpeg concat, ardından brand.stamp_metadata.
+5. Son: kapaklar ve paylasim-bilgileri.md.
+
+3D (Blender/EEVEE) üretimi kullanıcının kendi bilgisayarında yapılır: GTX 1050 Ti, Blender 4.5 LTS.
