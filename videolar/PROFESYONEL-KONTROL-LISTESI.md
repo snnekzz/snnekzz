@@ -12,6 +12,7 @@ Dayanak: kendi Analytics verimiz (Mısır elde tutma grafiği: kayıp ilk 30 sn'
 - [ ] **Seri içinde mi?** ("Türkiye'nin Gizemli Suları" vb.) – abone olmak için sebep verir.
 - [ ] **Güncel bağ:** Haberde/gündemde olan bir konuysa 24–48 saat içinde çık.
 - [ ] Doğrulama + "yeni keşif / son yıllar" araması + mutlak ifade kontrolü ("tek, sadece, hiç") ✔
+- [ ] **Kesinlik:** metinde "muhtemelen / büyük ihtimalle / olabilir" yok. Her iddia ≥2 bağımsız kaynakla teyitli. Teyitsiz bilgi metinden çıkarılır.
 
 ## 2. Kanca (0–3 sn) – en kritik bölüm
 - [ ] **İlk kelime 0,05 sn'de** (sessiz giriş, logo, selam YOK) ✔

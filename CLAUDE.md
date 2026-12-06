@@ -14,6 +14,7 @@ Kullanıcıyla her zaman Türkçe konuş.
 - Sessiz önizlemeyi nihai video gibi sunma. Başarısız bir üretimi başarılı diye raporlama.
 - Mevcut dosyaları incelemeden üzerlerine yazma. Kullanıcının bilgisayarındaki çalışan sistemleri (D:\AI-Studio, D:\OpenMontage) koru.
 - Referans kanalların içeriğini birebir kopyalama.
+- **Kesinlik kuralı:** Seslendirme metninde "muhtemelen, büyük ihtimalle, olabilir, sanılıyor" gibi kesin olmayan ifadeler kullanılmaz. Her bilgi en az iki bağımsız güvenilir kaynakla teyit edilir ve net cümleyle söylenir. Teyit edilemeyen bilgi metne hiç girmez (tahmin, kesin bilgi gibi de yazılmaz). Kaynaklar çelişiyorsa çelişen ayrıntı (ör. kesin yıl, kişi) atlanır, ortak kısım söylenir. Konu seçerken yapım yöntemi/olayı belgelenmiş konular tercih edilir.
 
 ## Mevcut üretim hattı (bulut)
 Harita motoru: `videolar/uretim-araclari/harita-motoru/`. İş akışı:
