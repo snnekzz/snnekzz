@@ -3,10 +3,21 @@
 Kullanıcıyla her zaman Türkçe konuş.
 
 ## Kalite rehberleri (öncelik sırasıyla)
+0. **KANAL_KONSEPTLERI.md**: kanalın kalıcı içerik ve üretim kimliği (5 konsept, anlatım kimliği, teslim standardı). INFOBOXTR_KALITE_REHBERI.md ile BİRLİKTE esas alınır.
 1. **INFOBOXTR_KALITE_REHBERI.md**: ana yönetmenlik ve kalite kılavuzu. Video üretim kararları buna göre alınır. ÖNCE KALİTE, SONRA OTOMASYON.
 2. **videolar/PROFESYONEL-KONTROL-LISTESI.md**: her videoda yayından önce geçilecek kontrol listesi.
 3. **videolar/STIL-REHBERI.md**: görsel stil, renk, altyazı ve ses kuralları.
 4. **videolar/YOL-HARITASI.md**: konu listesi, yayın kaydı, ölçümler.
+
+## Konsept sırası (kullanıcı kuralı: her konseptten birer video, sırayla)
+Sıra: 1 Nasıl çalışır? → 2 Nasıl yapıldı? → 3 Ya olmasaydı? → 4 Ya gerçekleşseydi? → 5 Sen olsaydın nasıl çözerdin? → başa dön.
+Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat. Kayıt:
+| Video | Konsept |
+|---|---|
+| 15 Kız Kulesi | 2 |
+| 16 Sümela | 2 |
+| 17 Yerebatan | 2 |
+| **Sıradaki** | **3 – Ya olmasaydı?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
