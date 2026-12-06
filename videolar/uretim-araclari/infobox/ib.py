@@ -1,0 +1,218 @@
+"""InfoBox tarzı ortak kütüphane: kolaylaştırıcılar, kamera, etiket/rozet/altyazı, HUD, render.
+Kullanım (her video klasöründe, timing.json + words.json + render.py fontları yanında):
+    from ib import *
+    K = [(t, cx, cy, zoom), ...]          # kamera anahtar kareleri
+    BADGES = [(t, "metin", renk), ...]; ENT.update({...}); HUD_ITEMS = [...]
+    def frame(t): v = V(t); img = ...; finish(img, t) ile bitir
+    if __name__ == "__main__": main(frame)
+"""
+import json, math, random, re, sys, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+import render as R
+from render import stamp_text, font, FA, F9, W, H, SS, OW, OH, FPS, TOTAL, st, en, tr_up, prog
+import brand
+_orig_rect = ImageDraw.ImageDraw.rectangle
+def _safe_rect(self, xy, *a, **k):
+    if len(xy) == 4: x0, y0, x1, y1 = xy
+    else: (x0, y0), (x1, y1) = xy
+    return _orig_rect(self, (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)), *a, **k)
+ImageDraw.ImageDraw.rectangle = _safe_rect
+WHITE = (255, 255, 255); BLACK = (12, 12, 16); YEL = (255, 210, 63); RED = (228, 50, 50); GREEN = (40, 140, 95); BLUE = (40, 110, 200)
+ORANGE = (245, 140, 30); FC = "caveat.ttf"
+def clamp01(x): return max(0., min(1., x))
+def smooth(x): x = clamp01(x); return x * x * x * (x * (6 * x - 15) + 10)
+def sout(x): x = clamp01(x); return math.sin(x * math.pi / 2)
+def back(x):
+    x = clamp01(x); c1 = 1.70158; c3 = c1 + 1
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+def vis(t, t0, t1, fi=.35, fo=.35):
+    if t < t0 or t > t1 + fo: return 0.
+    return min(sout((t - t0) / fi), 1 - clamp01((t - t1) / fo))
+def lerp(a, b, p): return a + (b - a) * p
+def A(c, a): return tuple(c[:3]) + (int(255 * clamp01(a)),)
+
+WORDS = json.load(open("words.json"))
+def _n(w): return re.sub(r"[^\wçğıöşü]", "", w.replace("İ", "i").replace("I", "ı").lower())
+def cue(scene, *needles, offset=0.0):
+    s0, s1 = st(scene) - .3, en(scene) + .3
+    for nd in needles:
+        for w in WORDS:
+            if s0 <= w["s"] + .05 <= s1 and nd in _n(w["w"]): return w["s"] + .05 + offset
+    return st(scene) + offset
+
+K = [(0, 0, 0, 1.0), (1e9, 0, 0, 1.0)]       # video dosyası kendi K listesini atar: ib.K = [...]
+def cam(t):
+    for a, b in zip(K[:-1], K[1:]):
+        if a[0] <= t <= b[0]:
+            p = smooth((t - a[0]) / max(.01, b[0] - a[0]))
+            return lerp(a[1], b[1], p), lerp(a[2], b[2], p), math.exp(lerp(math.log(a[3]), math.log(b[3]), p))
+    return K[-1][1], K[-1][2], K[-1][3]
+class V:
+    """dünya -> ekran. Dünya birimi: 1080 genişlikte z=1 iken 1 px. Ekran merkezi (540, 1000)."""
+    def __init__(s, t): s.cx, s.cy, s.z = cam(t)
+    def P(s, x, y): return ((540 + (x - s.cx) * s.z) * SS, (1000 + (y - s.cy) * s.z) * SS)
+    def S(s, l): return l * s.z * SS
+def tex_bg(tex, v, X0, Y0, PX):
+    """büyük statik doku resminden kamera görüşünü kes (dokunun dünya başlangıcı X0,Y0; PX px/birim)"""
+    x0 = (v.cx - 540 / v.z - X0) * PX; x1 = (v.cx + 540 / v.z - X0) * PX
+    y0 = (v.cy - 1000 / v.z - Y0) * PX; y1 = (v.cy + 920 / v.z - Y0) * PX
+    return tex.transform((W, H), Image.EXTENT, (x0, y0, x1, y1), Image.BILINEAR).convert("RGBA")
+# ---------- etiket / rozet / altyazı ---------- ----------
+def label(img, v, txt, anchor, at, col=YEL, a=1., size=34):
+    if a <= .01: return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    ax, ay = v.P(*anchor); bx, by = at[0] * SS, at[1] * SS
+    f = font(F9, size * SS); txt = tr_up(txt); l, t_, r, b = f.getbbox(txt); w, h = r - l, b - t_
+    bx = min(max(bx, 50 * SS + w / 2), W - 50 * SS - w / 2)
+    d.line([(ax, ay), (bx, by)], fill=A(col, a), width=int(4 * SS)); d.ellipse((ax - 9 * SS, ay - 9 * SS, ax + 9 * SS, ay + 9 * SS), fill=A(col, a))
+    d.rounded_rectangle((bx - w / 2 - 20 * SS, by - h / 2 - 16 * SS, bx + w / 2 + 20 * SS, by + h / 2 + 18 * SS), radius=12 * SS, fill=(10, 14, 22, int(235 * a)), outline=A(col, a), width=int(2 * SS))
+    d.text((bx, by), txt, font=f, fill=A(col, a), anchor="mm")
+    img.alpha_composite(lay)
+def sign(img, txt, x, y, a, col=YEL, size=40, bg=(10, 14, 22)):
+    if a <= .01: return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    f = font(F9, size * SS); txt = tr_up(txt); l, t_, r, b = f.getbbox(txt); w, h = r - l, b - t_
+    x = min(max(x * SS, 50 * SS + w / 2), W - 50 * SS - w / 2); y *= SS
+    d.rounded_rectangle((x - w / 2 - 22 * SS, y - h / 2 - 16 * SS, x + w / 2 + 22 * SS, y + h / 2 + 18 * SS), radius=12 * SS, fill=bg + (int(235 * a),), outline=A(col, a), width=int(3 * SS))
+    d.text((x, y), txt, font=f, fill=A(col, a), anchor="mm")
+    img.alpha_composite(lay)
+def hand(img, text, x, y, size, a, col=YEL, rot=-6):
+    if a <= .01: return
+    f = font(FC, size * SS); l, t_, r, b = f.getbbox(text, stroke_width=4 * SS)
+    lay = Image.new("RGBA", (r - l + 40, b - t_ + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text((20 - l, 20 - t_), text, font=f, fill=A(col, a), stroke_width=int(4 * SS), stroke_fill=(0, 0, 0, int(200 * a)))
+    lay = lay.rotate(rot, expand=True, resample=Image.BICUBIC)
+    img.alpha_composite(lay, (int(x * SS - lay.width / 2), int(y * SS - lay.height / 2)))
+def badge(img, txt, col, a):
+    if a <= .01: return
+    f = font(FA, 60 * SS); txt = tr_up(txt); l, t_, r, b = f.getbbox(txt)
+    w, h = r - l + 50 * SS, b - t_ + 34 * SS
+    lay = Image.new("RGBA", (int(w) + 20, int(h) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((10, 10, w + 10, h + 10), radius=14 * SS, fill=A(col, a))
+    d.text((10 + w / 2, 10 + h / 2), txt, font=f, fill=A(WHITE, a), anchor="mm")
+    img.alpha_composite(lay, (60 * SS, int(150 * SS)))
+BADGES = []      # [(t0, "metin", renk)]
+def badges(img, t):
+    cur = None
+    for i, (t0, _, _) in enumerate(BADGES):
+        if t >= t0: cur = i
+    if cur is not None: badge(img, BADGES[cur][1], BADGES[cur][2], clamp01((t - BADGES[cur][0]) / .25))
+ENT = {}         # kelime -> renk (altyazıda anlam rengi)
+def caption_top(img, t):
+    c = next((c for c in R.CAPS if c["start"] <= t < c["end"]), None)
+    if not c: return
+    size = 48 * SS; f = font(F9, size); sp = f.getlength(" ")
+    words = [tr_up(w) for w in c["words"]]
+    cur = max(i for i, wt in enumerate(c["wt"]) if wt <= t)
+    ws = [f.getlength(w) for w in words]; tw = sum(ws) + sp * (len(words) - 1)
+    if tw > W * .9:
+        size *= W * .9 / tw; f = font(F9, size); sp = f.getlength(" "); ws = [f.getlength(w) for w in words]; tw = sum(ws) + sp * (len(words) - 1)
+    a = sout((t - c["start"]) / .15)
+    lay = Image.new("RGBA", (W, int(size * 2.2)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    x = W / 2 - tw / 2; y = size * 1.1
+    for i, w in enumerate(words):
+        ec = ENT.get(_n(c["words"][i]))
+        if ec is None and re.sub(r"[^\d]", "", c["words"][i]): ec = YEL
+        if i == cur:
+            bg_ = ec or BLUE; fg = BLACK if sum(bg_) > 500 else WHITE
+            d.rounded_rectangle((x - 12 * SS, y - size * .62, x + ws[i] + 12 * SS, y + size * .58), radius=int(10 * SS), fill=bg_ + (255,))
+            d.text((x, y), w, font=f, fill=fg, anchor="lm")
+        else:
+            d.text((x, y), w, font=f, fill=(ec or WHITE), anchor="lm", stroke_width=int(size / 9), stroke_fill=(0, 0, 0, 220))
+        x += ws[i] + sp
+    if a < 1: lay.putalpha(lay.getchannel("A").point(lambda v_: int(v_ * a)))
+    img.alpha_composite(lay, (0, int(330 * SS - size * 1.1)))
+
+def glow(img, xy, r, col, a):
+    if a <= .01: return
+    s = 8; sm = Image.new("RGBA", (W // s, H // s), (0, 0, 0, 0))
+    ImageDraw.Draw(sm).ellipse(((xy[0] - r) / s, (xy[1] - r) / s, (xy[0] + r) / s, (xy[1] + r) / s), fill=A(col, a))
+    img.alpha_composite(sm.filter(ImageFilter.GaussianBlur(r / s / 2.2)).resize((W, H), Image.BILINEAR))
+
+def confetti(img, t, t0, a):
+    if a <= .01: return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(70):
+        q = random.Random(i); u = clamp01((t - t0) / 1.8)
+        x = (540 + q.uniform(-480, 480)) * SS; y = (700 + q.uniform(-200, 100) + u * q.uniform(300, 900)) * SS
+        c = q.choice((YEL, RED, (80, 180, 255), GREEN, WHITE)); r = q.uniform(6, 12) * SS
+        d.rectangle((x - r, y - r / 2, x + r, y + r / 2), fill=A(c, a * (1 - u * .6)))
+    img.alpha_composite(lay)
+
+def falling_rocks(img, v, t, a):
+    if a <= .01: return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(14):
+        q = random.Random(900 + i); per = q.uniform(1.0, 1.8); u = ((t / per + q.random()) % 1.0)
+        x = q.uniform(-300, 350); y = lerp(-900, 100, u * u)
+        p = v.P(x + 20 * math.sin(u * 8), y); r = v.S(q.uniform(10, 24))
+        d.polygon([(p[0] - r, p[1]), (p[0], p[1] - r), (p[0] + r * .8, p[1] - r * .2), (p[0] + r * .4, p[1] + r)], fill=(120, 108, 92, int(255 * a)))
+    img.alpha_composite(lay)
+
+
+def caption_mid(img, t, y=1180):
+    """InfoBox tarzı TEK KELİME altyazı: ekranın ortasında, büyük beyaz, siyah kontur; anahtar kelime renkli."""
+    c = next((c for c in R.CAPS if c["start"] <= t < c["end"]), None)
+    if not c: return
+    i = max(i for i, wt in enumerate(c["wt"]) if wt <= t)
+    raw = c["words"][i]; w = tr_up(raw.strip(",.;:"))
+    t0 = c["wt"][i]; sc = .82 + .18 * back((t - t0) / .12)
+    col = ENT.get(_n(raw)) or (YEL if re.sub(r"[^\d]", "", raw) else WHITE)
+    size = 96
+    f = font(F9, size * SS)
+    if f.getlength(w) > W * .86: size *= W * .86 / f.getlength(w)
+    stamp_text(img, w, (W / 2, y * SS), F9, size, fill=col, alpha=1., scale=sc)
+
+HUD_ITEMS = []   # [(t_başla, t_bitti, "KULE", "90 m")]: üstte oyun benzeri yapım listesi
+def hud(img, t, y=150):
+    """InfoBox tarzı yapım takip çubuğu: o an inşa edilen parça + değer; bitince yeşil tik."""
+    cur = None
+    for it in HUD_ITEMS:
+        if it[0] <= t: cur = it
+    if not cur: return
+    t0, t1, name, val = cur
+    a = clamp01((t - t0) / .25); done = t >= t1; p = clamp01((t - t0) / max(.1, t1 - t0))
+    lay = Image.new("RGBA", (W, 120 * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    x0, x1, yy = 60 * SS, W - 60 * SS, 20 * SS; h = 70 * SS
+    d.rounded_rectangle((x0, yy, x1, yy + h), radius=h // 2, fill=(14, 18, 26, int(225 * a)), outline=(255, 255, 255, int(200 * a)), width=3 * SS)
+    d.rounded_rectangle((x0 + 6 * SS, yy + 6 * SS, x0 + 6 * SS + (x1 - x0 - 12 * SS) * p, yy + h - 6 * SS), radius=(h - 12 * SS) // 2, fill=A(GREEN if done else ORANGE, .55 * a))
+    f = font(F9, 34 * SS)
+    d.text((x0 + 34 * SS, yy + h / 2), tr_up(name), font=f, fill=A(WHITE, a), anchor="lm")
+    d.text((x1 - (110 if done else 34) * SS, yy + h / 2), tr_up(val), font=f, fill=A(YEL, a), anchor="rm")
+    if done:
+        cx, cy = x1 - 60 * SS, yy + h / 2
+        d.ellipse((cx - 24 * SS, cy - 24 * SS, cx + 24 * SS, cy + 24 * SS), fill=A(GREEN, a))
+        d.line([(cx - 11 * SS, cy), (cx - 3 * SS, cy + 9 * SS), (cx + 13 * SS, cy - 10 * SS)], fill=A(WHITE, a), width=5 * SS)
+    img.alpha_composite(lay, (0, int(y * SS)))
+
+def finish(img, t, caption="mid"):
+    """her karenin sonu: rozet/HUD, altyazı, filigran, küçültme, son kararma"""
+    if HUD_ITEMS: hud(img, t)
+    else: badges(img, t)
+    (caption_mid if caption == "mid" else caption_top)(img, t)
+    brand.watermark(img, t, TOTAL)
+    out = img.convert("RGB").resize((OW, OH), Image.LANCZOS)
+    fade = 1 - prog(t, TOTAL - .4, .4)
+    if fade < 1: out = Image.blend(Image.new("RGB", (OW, OH)), out, fade)
+    return out
+
+def render_chunk(frame, i0, i1, outp):
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
+    for i in range(i0, i1): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); p.wait()
+
+def main(frame):
+    """python3 renderXX.py still 1 5 9   |  python3 renderXX.py sheet 1 5 9 ...  |  python3 renderXX.py chunk i0 i1 out.mp4"""
+    if sys.argv[1] in ("still", "sheet"):
+        ims = []
+        for tt in sys.argv[2:]:
+            im = frame(float(tt)); im.save(f"v_{float(tt):05.1f}.png"); ims.append(im.resize((270, 480)))
+        if sys.argv[1] == "sheet":   # tek bakışta kontrol: 9'arlı paftalar (daha az token)
+            for k in range(0, len(ims), 9):
+                sh = Image.new("RGB", (280 * 9, 490), (20, 20, 20))
+                for i, im in enumerate(ims[k:k + 9]): sh.paste(im, (i * 280, 5))
+                sh.save(f"sheet{k // 9}.png")
+    else:
+        render_chunk(frame, int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])

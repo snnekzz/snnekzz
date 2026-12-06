@@ -16,6 +16,13 @@ Kullanıcıyla her zaman Türkçe konuş.
 - Referans kanalların içeriğini birebir kopyalama.
 - **Kesinlik kuralı:** Seslendirme metninde "muhtemelen, büyük ihtimalle, olabilir, sanılıyor" gibi kesin olmayan ifadeler kullanılmaz. Her bilgi en az iki bağımsız güvenilir kaynakla teyit edilir ve net cümleyle söylenir. Teyit edilemeyen bilgi metne hiç girmez (tahmin, kesin bilgi gibi de yazılmaz). Kaynaklar çelişiyorsa çelişen ayrıntı (ör. kesin yıl, kişi) atlanır, ortak kısım söylenir. Konu seçerken yapım yöntemi/olayı belgelenmiş konular tercih edilir.
 
+## Token tasarrufu (zorunlu)
+- Yeni videoda `videolar/uretim-araclari/infobox/` kullan: `pipeline.sh` adımları + `ib.py` + `sablon_render.py`. Ortak kodu yeniden yazma, yalnızca sahne kodunu yaz.
+- Büyük dosyaları baştan sona okuma (eski render*.py, transkript). Gerekirse `grep -n` ile ilgili satırı bul.
+- Kare kontrolü: `pipeline.sh pafta ...` ile tek paftada 9 kare. Tek tek kare okuma.
+- Render/ses gibi uzun işleri arka planda çalıştır, bitince tek bildirimle devam et; ara ara yoklama yapma.
+- Teknikler: `videolar/INFOBOX-TEKNIKLERI.md` (HUD, ortada tek kelime altyazı, karakter, kapak kalıbı, konu listesi).
+
 ## Mevcut üretim hattı (bulut)
 Harita motoru: `videolar/uretim-araclari/harita-motoru/`. İş akışı:
 1. Ses: EQ, ardından iki geçişli loudnorm (ln2.py, TP -2.2).
