@@ -6,8 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:Bilinmeyenin Peşinde – Yayın
 X-WR-TIMEZONE:Europe/Istanbul
 BEGIN:VEVENT
-UID:7e51fa9e-be7e-4b31-8bb9-f65e803eaf4e@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
+UID:032a8df7-1d43-4f2c-b35f-c3d1eceaf611@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
 DTSTART:20261207T160000Z
 DTEND:20261207T163000Z
 SUMMARY:📹 Paylaş: Haliç Zinciri
@@ -24,12 +24,12 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fb1fbae6-122e-4827-881c-fadca6714604@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
+UID:d1ec994a-1338-45d7-8fa9-07064e9b18cb@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
 DTSTART:20261209T160000Z
 DTEND:20261209T161500Z
 SUMMARY:📊 Ölçüm: Haliç Zinciri (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ölçüm zamanı: Haliç Zinciri
@@ -37,10 +37,10 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:7939ff5c-744d-4959-a96e-aee410190edd@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261209T160000Z
-DTEND:20261209T163000Z
+UID:3805173a-afaa-4db7-b830-3eda7c1d81b3@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261208T160000Z
+DTEND:20261208T163000Z
 SUMMARY:📹 Paylaş: Kombi
 DESCRIPTION:Başlık: Musluğu Açtığın An Kombinin İçinde Neler Oluyor? 🔥🚿\nDosyalar: videolar/21-kombi/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
 BEGIN:VALARM
@@ -55,12 +55,12 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b880b174-2fbc-4541-ac9f-1e3c46c0f45d@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261211T160000Z
-DTEND:20261211T161500Z
+UID:26d801b1-6f22-4580-86ba-2b52df369a20@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261210T160000Z
+DTEND:20261210T161500Z
 SUMMARY:📊 Ölçüm: Kombi (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ölçüm zamanı: Kombi
@@ -68,10 +68,10 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:52278b2e-1510-4383-bfd2-089962e1cf05@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261211T160000Z
-DTEND:20261211T163000Z
+UID:65215268-0816-47d4-abc0-c4d378d5cac3@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261209T160000Z
+DTEND:20261209T163000Z
 SUMMARY:📹 Paylaş: Dünya Dursaydı
 DESCRIPTION:Başlık: Dünya'nın Dönüşü Aniden Dursaydı Ne Olurdu? 🌍\nDosyalar: videolar/19-dunya-dursaydi/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
 BEGIN:VALARM
@@ -86,12 +86,12 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:beb0095a-1a79-4131-8c35-a349853f9249@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261213T160000Z
-DTEND:20261213T161500Z
+UID:53bdb115-c8e0-4a11-b872-44223fde392b@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261211T160000Z
+DTEND:20261211T161500Z
 SUMMARY:📊 Ölçüm: Dünya Dursaydı (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ölçüm zamanı: Dünya Dursaydı
@@ -99,8 +99,70 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:56f918be-eeca-487b-b616-aeb5317939fb@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
+UID:dcbd02be-107c-48b4-844b-a5efe0507aa6@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261210T160000Z
+DTEND:20261210T163000Z
+SUMMARY:📹 Paylaş: Derinkuyu
+DESCRIPTION:Başlık: Evini Tamir Ederken Duvarı Yıktı\, Yerin Altında Koca Bir Şehir Buldu! 🕳️ #shorts\nDosyalar: videolar/10-derinkuyu/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:30 dk sonra paylaş: Derinkuyu
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Şimdi paylaş: Derinkuyu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:14d08551-d404-4aa0-885f-612a90238063@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261212T160000Z
+DTEND:20261212T161500Z
+SUMMARY:📊 Ölçüm: Derinkuyu (48 saat)
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ölçüm zamanı: Derinkuyu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b5936c92-1f43-49c3-b77c-340717cc8e23@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261211T160000Z
+DTEND:20261211T163000Z
+SUMMARY:📹 Paylaş: Boğaz Köprüsü Olmasaydı
+DESCRIPTION:Başlık: Boğaz Köprüsü Olmasaydı Ne Olurdu? 🌉\nDosyalar: videolar/18-bogaz-koprusu-olmasaydi/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:30 dk sonra paylaş: Boğaz Köprüsü Olmasaydı
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Şimdi paylaş: Boğaz Köprüsü Olmasaydı
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c25d27b1-5b48-4821-8151-1ccc08affacd@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261213T160000Z
+DTEND:20261213T161500Z
+SUMMARY:📊 Ölçüm: Boğaz Köprüsü Olmasaydı (48 saat)
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ölçüm zamanı: Boğaz Köprüsü Olmasaydı
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0ee41a3c-d21c-4b30-b183-5f1afc16157c@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
 DTSTART:20261212T170000Z
 DTEND:20261212T173000Z
 SUMMARY:📹 Paylaş: Mona Lisa
@@ -117,12 +179,12 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:280275cc-589e-4cc7-b269-a8befa715454@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
+UID:77135aeb-a423-4de9-9970-4d3dafd065ad@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
 DTSTART:20261214T170000Z
 DTEND:20261214T171500Z
 SUMMARY:📊 Ölçüm: Mona Lisa (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ölçüm zamanı: Mona Lisa
@@ -130,41 +192,72 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:45cc757a-d51e-4673-9fca-3fc764ffb591@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261214T160000Z
-DTEND:20261214T163000Z
-SUMMARY:📹 Paylaş: Boğaz Köprüsü Olmasaydı
-DESCRIPTION:Başlık: Boğaz Köprüsü Olmasaydı Ne Olurdu? 🌉\nDosyalar: videolar/18-bogaz-koprusu-olmasaydi/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
+UID:a8c2fa72-ceef-44a4-a9cc-0249e037c52e@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261213T170000Z
+DTEND:20261213T173000Z
+SUMMARY:📹 Paylaş: Van Gölü İkinci Balık
+DESCRIPTION:Başlık: Van Gölü'nde Tek Balık Var Demiştik… Yanılmışız! 🐟 #shorts\nDosyalar: videolar/14-van-golu-ikinci-balik/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:30 dk sonra paylaş: Boğaz Köprüsü Olmasaydı
+DESCRIPTION:30 dk sonra paylaş: Van Gölü İkinci Balık
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Şimdi paylaş: Boğaz Köprüsü Olmasaydı
+DESCRIPTION:Şimdi paylaş: Van Gölü İkinci Balık
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1658dd2a-cf3f-43c1-9e12-bf7d6124b948@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261216T160000Z
-DTEND:20261216T161500Z
-SUMMARY:📊 Ölçüm: Boğaz Köprüsü Olmasaydı (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+UID:eb59a59b-c718-4fe7-ad4b-9fb7afc6e2e8@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261215T170000Z
+DTEND:20261215T171500Z
+SUMMARY:📊 Ölçüm: Van Gölü İkinci Balık (48 saat)
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ölçüm zamanı: Boğaz Köprüsü Olmasaydı
+DESCRIPTION:Ölçüm zamanı: Van Gölü İkinci Balık
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:37240e47-902d-4acd-9ccd-270d5c3251b5@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
+UID:984fc22b-96ed-46a9-a567-fd0e775f2abb@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261214T160000Z
+DTEND:20261214T163000Z
+SUMMARY:📹 Paylaş: Göbeklitepe
+DESCRIPTION:Başlık: Piramitlerden 7.000 Yıl Önce Dikilen Dev Taşlar: Göbeklitepe 🗿 #shorts\nDosyalar: videolar/09-gobeklitepe/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:30 dk sonra paylaş: Göbeklitepe
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Şimdi paylaş: Göbeklitepe
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4692c223-7996-4074-a448-36d9b5ef8067@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
 DTSTART:20261216T160000Z
-DTEND:20261216T163000Z
+DTEND:20261216T161500Z
+SUMMARY:📊 Ölçüm: Göbeklitepe (48 saat)
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ölçüm zamanı: Göbeklitepe
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ffc4130d-5788-4434-bbc9-1d32c8d25fec@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261215T160000Z
+DTEND:20261215T163000Z
 SUMMARY:📹 Paylaş: Sümela
 DESCRIPTION:Başlık: Sümela Manastırı Uçuruma Nasıl Yapıldı? 🏔️ #shorts\nDosyalar: videolar/16-sumela/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
 BEGIN:VALARM
@@ -179,12 +272,12 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:463ceae5-cd9e-459d-9655-7568f5b99ccb@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261218T160000Z
-DTEND:20261218T161500Z
+UID:7e9ffb63-252d-46af-a840-7bdf6ebea7b1@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261217T160000Z
+DTEND:20261217T161500Z
 SUMMARY:📊 Ölçüm: Sümela (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ölçüm zamanı: Sümela
@@ -192,33 +285,33 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cb8f119e-22f8-4c35-9825-3a6d124d7970@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261219T170000Z
-DTEND:20261219T173000Z
-SUMMARY:📹 Paylaş: Göbeklitepe
-DESCRIPTION:Başlık: (başlık: videolar/09-gobeklitepe/paylasim-bilgileri.md)\nDosyalar: videolar/09-gobeklitepe/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
+UID:a890af23-fc4b-41b7-b8c7-d90a72fcee1a@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261216T160000Z
+DTEND:20261216T163000Z
+SUMMARY:📹 Paylaş: Yerebatan
+DESCRIPTION:Başlık: Yerebatan Sarnıcı'nı Sıfırdan İnşa Et 💧 Bir Bardak Sudan 336 Sütunlu Yeraltı Sarayına\nDosyalar: videolar/17-yerebatan/ (video\, kapak-dikey.jpg\, paylasim-bilgileri.md)\nYapay zekâ bildirimi: Evet. Sabit yorumu ekle\, ilk 1 saatte yorumlara cevap ver.\nYouTube + TikTok + Reels.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:30 dk sonra paylaş: Göbeklitepe
+DESCRIPTION:30 dk sonra paylaş: Yerebatan
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Şimdi paylaş: Göbeklitepe
+DESCRIPTION:Şimdi paylaş: Yerebatan
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:96d710dc-6e27-422b-a55c-5f15015858cb@bilinmeyeninpesinde
-DTSTAMP:20261207T153544Z
-DTSTART:20261221T170000Z
-DTEND:20261221T171500Z
-SUMMARY:📊 Ölçüm: Göbeklitepe (48 saat)
-DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude a at.
+UID:563eb95c-d1fb-407e-bbb8-aed7e07a2317@bilinmeyeninpesinde
+DTSTAMP:20261207T153826Z
+DTSTART:20261218T160000Z
+DTEND:20261218T161500Z
+SUMMARY:📊 Ölçüm: Yerebatan (48 saat)
+DESCRIPTION:Studio: izlemeyi seçenler % + izleyici kaybı grafiği ekran görüntüsünü Claude'a at.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ölçüm zamanı: Göbeklitepe
+DESCRIPTION:Ölçüm zamanı: Yerebatan
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
