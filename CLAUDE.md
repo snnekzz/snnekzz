@@ -31,6 +31,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 - Mevcut dosyaları incelemeden üzerlerine yazma. Kullanıcının bilgisayarındaki çalışan sistemleri (D:\AI-Studio, D:\OpenMontage) koru.
 - Referans kanalların içeriğini birebir kopyalama.
 - **Kesinlik kuralı:** Seslendirme metninde "muhtemelen, büyük ihtimalle, olabilir, sanılıyor" gibi kesin olmayan ifadeler kullanılmaz. Her bilgi en az iki bağımsız güvenilir kaynakla teyit edilir ve net cümleyle söylenir. Teyit edilemeyen bilgi metne hiç girmez (tahmin, kesin bilgi gibi de yazılmaz). Kaynaklar çelişiyorsa çelişen ayrıntı (ör. kesin yıl, kişi) atlanır, ortak kısım söylenir. Konu seçerken yapım yöntemi/olayı belgelenmiş konular tercih edilir.
+- **Varsayım yok (kullanıcı isteği 07.12):** Metinde "olmasaydı/olurdu" türü varsayım bölümü yazma; "Ya olmasaydı?" konularında da gerçek tarihî/bilimsel durumu anlat.
+- **Sürekli değişen animasyon (kullanıcı isteği):** Her 2–3 saniyede yeni bir görsel olay/sahne; aynı kareyi uzun tutma. Senaryoya saniye saniye çekim listesi ekle.
 
 ## Token tasarrufu (zorunlu)
 - Yeni videoda `videolar/uretim-araclari/infobox/` kullan: `pipeline.sh` adımları + `ib.py` + `sablon_render.py`. Ortak kodu yeniden yazma, yalnızca sahne kodunu yaz.
