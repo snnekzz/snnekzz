@@ -19,7 +19,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 17 Yerebatan | 2 |
 | 18 Boğaz Köprüsü olmasaydı | 3 |
 | 19 Dünya dursaydı | 4 |
-| **Sıradaki** | **5 – Sen olsaydın nasıl çözerdin?** |
+| 20 Haliç zinciri | 5 |
+| **Sıradaki** | **1 – Nasıl çalışır?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
