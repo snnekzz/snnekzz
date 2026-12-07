@@ -21,7 +21,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 19 Dünya dursaydı | 4 |
 | 20 Haliç zinciri | 5 |
 | 21 Kombi | 1 |
-| **Sıradaki** | **2 – Nasıl yapıldı?** |
+| 22 Mona Lisa | 2 |
+| **Sıradaki** | **3 – Ya olmasaydı?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
