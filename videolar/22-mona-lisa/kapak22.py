@@ -4,7 +4,7 @@ from PIL import ImageDraw, ImageFont
 ib.caption_mid = lambda *a, **k: None; ib.badges = lambda *a, **k: None; M.stamp_text = lambda *a, **k: None; ib.brand.watermark = lambda *a, **k: None
 M.sign = lambda *a, **k: None; M.emote = lambda *a, **k: None
 OUT = "/home/user/snnekzz/videolar/22-mona-lisa/"
-bg = M.frame(M.T_SAK + .6).convert("RGBA"); v = bg.copy()
+bg = M.frame(0.05).convert("RGBA"); v = bg.copy()
 top_shade(v, 820, 220)
 pillx(v, "NASIL YAPILDI?", 540, 130, 36, (200, 40, 40), WHITE)
 text(v, "MONA LİSA'YI", 540, 280, 110, WHITE, 7)
