@@ -35,6 +35,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 - **Varsayım yok (kullanıcı isteği 07.12):** Metinde "olmasaydı/olurdu" türü varsayım bölümü yazma; "Ya olmasaydı?" konularında da gerçek tarihî/bilimsel durumu anlat.
 - **Sürekli değişen animasyon (kullanıcı isteği):** Her 2–3 saniyede yeni bir görsel olay/sahne; aynı kareyi uzun tutma. Senaryoya saniye saniye çekim listesi ekle.
 
+- **Kapak güvenli alanı (kanal ızgarasında kesilme):** Başlık yazısı y 240–900, alt bilgi/şerit en geç y 1520 (1080×1920). Üst 200 px ve alt 400 px'e yazı koyma; sağ üst köşe (menü) boş. Şablon: `videolar/kapak-guvenli-alan.png`.
+
 ## Token tasarrufu (zorunlu)
 - Yeni videoda `videolar/uretim-araclari/infobox/` kullan: `pipeline.sh` adımları + `ib.py` + `sablon_render.py`. Ortak kodu yeniden yazma, yalnızca sahne kodunu yaz.
 - Büyük dosyaları baştan sona okuma (eski render*.py, transkript). Gerekirse `grep -n` ile ilgili satırı bul.
