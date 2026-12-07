@@ -38,3 +38,30 @@ Video, YouTube giriş duvarı yüzünden indirilemedi. Ses ve tam kurgu incelene
 4. Kapak: turuncu "SIFIRDAN İNŞA ET" hapı + 3 satır soru + ölçü hapı + 3 sayılık şerit.
 5. Sabit yorum ve açıklamada **paylaşım çağrısı**.
 6. Referans kanalın metnini, sahne sırasını ve konularını kopyalama. Teknik ilham, içerik bizim.
+
+---
+# Ömer Desezen – AI kanalından öğrenilenler (07.12.2026)
+Dayanak: 3 videonun (Boğaz'dan gemiler 91 B, uçaklar nasıl çarpışmıyor 403 B, internetin yolculuğu 99 B) otomatik kareleri + 17 Shorts'un başlık/izlenme listesi. Videolar giriş duvarı nedeniyle indirilemedi; ses ve tam kurgu incelenemedi.
+
+## Format: "Görünmeyen sistem nasıl çalışır?" (bizim Konsept 1)
+- Başlık: gündelik bir şeyin görünmeyen tarafına soru: "Yüzlerce uçak birbirini görmeden nasıl çarpışmıyor?", "Temassız kart nasıl çalışır?", "Bir web sitesi 1 saniyede nasıl açılır?".
+- **Tek nesnenin yolculuğu:** bir fotoğraf / veri paketi / gemi baştan sona takip edilir (telefon → baz istasyonu → fiber kablo → okyanus altı → sunucu).
+- En çok izlenenler: uçak trafiği (403 B), internet (99 B), Boğaz gemileri (91 B). Yazılım/yapay zekâ konuları 1–6 B'de kalmış → **somut, fiziksel, büyük sistemler** kazanıyor.
+
+## Ekran dili
+- **Gece / koyu lacivert palet**, parlayan turuncu ve camgöbeği ışık izleri, ışıma (bloom). → `ib.bloom()` / `finish(glow_fx=…)`
+- **Sağ üstte canlı telemetri sayacı:** küçük etiket + büyük turuncu sayı ("İSTANBUL – ANTALYA 498", "FOTOĞRAFIN ALDIĞI YOL 8.042 km"). Video boyunca artar → izlemeye devam ettirir. → `ib.telemetry()`
+- **Gerilim geri sayımı:** "ÇARPIŞMAYA 29 sn". → `ib.countdown()`
+- **Renkli yön okları + tek kelime komut:** "↑ TIRMAN" / "↓ ALÇAL".
+- **Parlayan yol çizgisi:** nesnenin izlediği rota ışık iziyle çiziliyor. → `ib.glow_path()`
+- **Gece Dünya küresi** üzerinde şehir ışıkları ve şehirler arası parlak yaylar. → `globe3d` (sun arkada, night düşük) + `glow()`
+- **İnce çizgili açıklama etiketleri** (fiber kablo kesiti: "bakır", "cam lifler").
+- **Altyazı alt bantta karaoke:** cümle görünür, söylenen kelimeler beyaz, o anki kelime turuncu, sıradakiler soluk. → `finish(caption="karaoke")`
+- Kanca: büyük başlık + hız çizgili ışık efekti ("ŞU AN TEPENDE YÜZLERCE UÇAK").
+- Gerçek uydu görüntüsü (Google Earth, kaynak yazılı) ile 3D sahne arasında geçiş. Bizde: DEM/harita motoru.
+
+## Bizde uygulanacak
+1. Konsept 1 videolarında "tek nesnenin yolculuğu" + telemetri sayacı + parlayan rota.
+2. Gece paleti + bloom, uygun konularda (uzay, şehir, ağlar).
+3. Gerilim varsa geri sayım.
+4. Karaoke altyazıyı ortada tek kelime altyazıyla dönüşümlü dene; ölçümde hangisi iyi çıkarsa standart yap.

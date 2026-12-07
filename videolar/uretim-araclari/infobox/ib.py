@@ -186,11 +186,12 @@ def hud(img, t, y=150):
         d.line([(cx - 11 * SS, cy), (cx - 3 * SS, cy + 9 * SS), (cx + 13 * SS, cy - 10 * SS)], fill=A(WHITE, a), width=5 * SS)
     img.alpha_composite(lay, (0, int(y * SS)))
 
-def finish(img, t, caption="mid", cap_y=1180):
+def finish(img, t, caption="mid", cap_y=1180, glow_fx=0.):
     """her karenin sonu: rozet/HUD, altyazı, filigran, küçültme, son kararma"""
+    if glow_fx > 0: img = bloom(img, glow_fx)
     if HUD_ITEMS: hud(img, t)
     else: badges(img, t)
-    caption_mid(img, t, cap_y) if caption == "mid" else caption_top(img, t)
+    caption_mid(img, t, cap_y) if caption == "mid" else (caption_karaoke(img, t, cap_y) if caption == "karaoke" else caption_top(img, t))
     brand.watermark(img, t, TOTAL)
     out = img.convert("RGB").resize((OW, OH), Image.LANCZOS)
     fade = 1 - prog(t, TOTAL - .4, .4)
@@ -216,3 +217,61 @@ def main(frame):
                 sh.save(f"sheet{k // 9}.png")
     else:
         render_chunk(frame, int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
+
+# ======== Ömer Desezen-AI tarzı ekler (07.12.2026) ========
+def telemetry(img, label, value, a=1., x=1020, y=150, col=(255, 150, 40), size=90):
+    """sağ üstte canlı sayaç: küçük etiket + büyük turuncu sayı (yolculuk mesafesi, hız, adet). value: str"""
+    if a <= .01: return
+    f1 = font(F9, 22 * SS); f2 = font(FA, size * SS)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.text((x * SS, y * SS), tr_up(label), font=f1, fill=(200, 210, 230, int(220 * a)), anchor="ra")
+    d.text((x * SS, (y + 30) * SS), value, font=f2, fill=A(col, a), anchor="ra")
+    img.alpha_composite(lay)
+
+def countdown(img, label, sec, a=1., x=120, y=300, col=(255, 70, 50)):
+    """gerilim sayacı: 'ÇARPIŞMAYA 29 sn' (sol üst)"""
+    if a <= .01: return
+    f1 = font(F9, 24 * SS); f2 = font(FA, 96 * SS)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.text((x * SS, y * SS), tr_up(label), font=f1, fill=(220, 220, 230, int(230 * a)))
+    d.text((x * SS, (y + 30) * SS), f"{max(0, int(math.ceil(sec)))} sn", font=f2, fill=A(col, a))
+    img.alpha_composite(lay)
+
+def bloom(img, strength=.6, radius=18):
+    """parlak öğelere ışıma (gece sahneleri için son işlem)"""
+    sm = img.resize((W // 4, H // 4), Image.BILINEAR)
+    arr = np.asarray(sm.convert("RGB"), np.float32)
+    lum = arr.max(-1, keepdims=True); hi = np.clip((lum - 170) / 85, 0, 1) * arr
+    g = Image.fromarray(hi.astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius / 4)).resize((W, H), Image.BILINEAR)
+    base = np.asarray(img.convert("RGB"), np.float32) + np.asarray(g, np.float32) * strength
+    out = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
+    return out
+
+def glow_path(img, pts, p=1., col=(255, 160, 50), width=6, head=True):
+    """ekran noktaları (1080 ölçeği) boyunca p oranına kadar parlayan iz + baş noktası"""
+    if p <= 0 or len(pts) < 2: return
+    n = max(2, int(len(pts) * clamp01(p)))
+    q = [(x * SS, y * SS) for x, y in pts[:n]]
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.line(q, fill=col + (110,), width=int(width * 3 * SS), joint="curve")
+    lay = lay.filter(ImageFilter.GaussianBlur(width * SS)); d = ImageDraw.Draw(lay)
+    d.line(q, fill=col + (255,), width=int(width * SS), joint="curve")
+    if head:
+        x, y = q[-1]; r = width * 2.2 * SS; d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255))
+    img.alpha_composite(lay)
+
+def caption_karaoke(img, t, y=1640, hi=(255, 150, 40)):
+    """alt yazı: grup cümle; söylenmiş kelimeler beyaz, o anki turuncu, söylenmemişler soluk"""
+    c = next((c for c in R.CAPS if c["start"] <= t < c["end"]), None)
+    if not c: return
+    size = 46 * SS; f = font(F9, size); sp = f.getlength(" ")
+    words = c["words"]; ws = [f.getlength(w) for w in words]; tw = sum(ws) + sp * (len(words) - 1)
+    if tw > W * .9:
+        size *= W * .9 / tw; f = font(F9, size); sp = f.getlength(" "); ws = [f.getlength(w) for w in words]; tw = sum(ws) + sp * (len(words) - 1)
+    cur = max(i for i, wt in enumerate(c["wt"]) if wt <= t)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); x = W / 2 - tw / 2
+    for i, w in enumerate(words):
+        col = (255, 255, 255, 255) if i < cur else (hi + (255,) if i == cur else (255, 255, 255, 90))
+        d.text((x, y * SS), w, font=f, fill=col, anchor="lm", stroke_width=int(size / 14), stroke_fill=(0, 0, 0, 160))
+        x += ws[i] + sp
+    img.alpha_composite(lay)
