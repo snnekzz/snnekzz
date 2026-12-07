@@ -65,3 +65,29 @@ Dayanak: 3 videonun (Boğaz'dan gemiler 91 B, uçaklar nasıl çarpışmıyor 40
 2. Gece paleti + bloom, uygun konularda (uzay, şehir, ağlar).
 3. Gerilim varsa geri sayım.
 4. Karaoke altyazıyı ortada tek kelime altyazıyla dönüşümlü dene; ölçümde hangisi iyi çıkarsa standart yap.
+
+---
+# 3D Anlattık (@3danlattik) kanalından öğrenilenler (07.12.2026)
+Dayanak: 30 Shorts'un başlık + izlenme listesi, 4 videonun otomatik kareleri (hamam 2,6 M, otopark 1,4 M, hapisten kaçış 1,2 M, Sümela 53 B). Videolar giriş duvarı nedeniyle indirilemedi.
+
+## En önemli bulgu: konu seçimi
+- Format: **"Bir X nasıl Y'ye dönüşür?"** En küçük başlangıç (boş arsa, oda, ip, çukur, ağaç) adım adım büyüyor.
+- **Gündelik hayat + Türkiye'ye özgü sahneler milyonları buluyor:** hamam 2,6 M · boş arsa → otopark 1,4 M · ağaç → köy okulu 1,4 M · yer şeridi → metrobüs 1,2 M · duş → hapisten kaçış tüneli 1,2 M · ip → asansör 803 B · apartman → depreme dayanıklı 513 B · dolandırıcı Galata Köprüsü'nü satar 452 B · Escobar hapishanesi 434 B · fıçı → denizaltı 385 B.
+- **Anıtlar çok daha az izleniyor:** Yerebatan 47 B, Sümela 53 B, Göbeklitepe 45 B, Ayasofya 38 B, Marmaray 37 B, Topkapı 73 B (Derinkuyu 195 B istisna).
+- Sonuç: izleyici **kendi hayatından tanıdığı bir şeyin** (hamam, otopark, dolmuş, asansör, diyafon) arkasındaki hikâyeyi daha çok izliyor. Suç/kaçış/dolandırıcılık hikâyeleri de çok güçlü.
+- Bu kanalın işlediği konular (kopyalamamak için): hamam, otopark, köy okulu, metrobüs, hapisten kaçış, asansör, deprem, Galata Köprüsü dolandırıcısı, Escobar, fıçı denizaltı, dolmuş, kahvaltı, diyafon, ilk havalimanı, Pamukkale, Mihrimah, Topkapı, yalı, Yerebatan, Sümela, Göbeklitepe, Derinkuyu, Marmaray, Ayasofya, Diyarbakır Surları, Kolezyum, mağara ev.
+
+## Ekran dili
+- **Tipli Türk karakterleri:** kasketli bıyıklı yelekli amca (otoparkçı), peştamallı hamamcı, başörtülü teyze, balkonda komşular. Her sorunu bir karakter yaşıyor ve tepki veriyor. → `ib.karakter(tip=..., ifade=...)`
+- **Komik süper yakın plan:** ekranı dolduran iri gözlü yüz (hamam böceği!) – kısa ara çekim. → `ib.yakin_yuz()`
+- **Baş üstünde "?" / "!"**: karakterin düşündüğü an. → `ib.emote()`
+- **Zemin altını açan kesit:** mermerin altındaki külhan ateşi, hücrenin altındaki tünel. → `ib.kesit_ac()`
+- **Sayı damgası:** "20 ARABA", "14. YY" (sarı, kalın).
+- Altyazı: ortada tek kelime (bizdeki caption_mid ile aynı).
+- Tanıdık gerçek ayrıntılar: "satılık" afişli balkon, plastik sandalye, tente, kombi.
+
+## Bizde uygulanacak
+1. Konu listesine **gündelik hayat** konuları ekle (Türkiye'ye özgü, bu kanalın yapmadıkları): simit tezgâhı, çay ocağı, vapur iskelesi, pazar yeri, apartman kapıcısı yerine site güvenliği, kombi, köy çeşmesi, dolmuştan minibüse, AVM, çarşı, berber, fırın (taş fırın → ekmek fabrikası).
+2. Her videoda en az 2 **tipli karakter** + tepki (ifade, emoji balonu).
+3. Bir komik yakın plan ara çekimi (0,5–1 sn).
+4. Uygun yerde "zemin altını aç" kesiti.

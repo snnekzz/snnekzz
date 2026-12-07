@@ -275,3 +275,90 @@ def caption_karaoke(img, t, y=1640, hi=(255, 150, 40)):
         d.text((x, y * SS), w, font=f, fill=col, anchor="lm", stroke_width=int(size / 14), stroke_fill=(0, 0, 0, 160))
         x += ws[i] + sp
     img.alpha_composite(lay)
+
+# ======== 3danlattik tarzı ekler (07.12.2026): tipli karakterler, ifade, emoji balonu, yakın plan yüz ========
+SKIN = (236, 196, 160)
+def karakter(d, v, x, y, s=1., govde=(70, 90, 140), pantolon=(50, 50, 60), tip="", ifade="normal", kol=0., yurume=0., t=0.):
+    """basit 2D karakter: yüz + ifade + tipe göre aksesuar.
+    tip: 'amca' (kasket+bıyık+yelek), 'teyze' (başörtü), 'isci' (baret+yelek), 'natir' (peştamal), 'polis', 'cocuk', 'hukumdar' (taç), '' (sade)
+    ifade: normal / mutlu / saskin / kizgin / uzgun.  yurume: 0-1 adım animasyonu gücü.  kol: -1..1 kol kaldırma."""
+    k = s; ph = math.sin(t * 9) * yurume
+    P = lambda a, b: v.P(x + a * k, y + b * k); S_ = lambda l: max(1, int(v.S(l * k)))
+    if tip == "cocuk": k *= .75
+    # bacaklar
+    for sx, sgn in ((-1, 1), (1, -1)):
+        d.line([P(sx * 7, -40), P(sx * 7 + sgn * 10 * ph, 0)], fill=pantolon, width=S_(9))
+        d.ellipse((*P(sx * 7 + sgn * 10 * ph - 7, -4), *P(sx * 7 + sgn * 10 * ph + 7, 3)), fill=(40, 34, 30))
+    # gövde
+    if tip == "natir":
+        d.rounded_rectangle((*P(-15, -86), *P(15, -44)), radius=S_(8), fill=SKIN)
+        d.rectangle((*P(-17, -50), *P(17, -30)), fill=(200, 50, 50))
+        for yy in (-46, -38): d.line([P(-17, yy), P(17, yy)], fill=(255, 255, 255), width=S_(3))
+    else:
+        d.rounded_rectangle((*P(-16, -88), *P(16, -40)), radius=S_(8), fill=govde)
+        if tip in ("amca", "isci"):
+            yc = (60, 60, 64) if tip == "amca" else (250, 150, 30)
+            d.polygon([P(-16, -86), P(-4, -86), P(-6, -42), P(-16, -42)], fill=yc); d.polygon([P(16, -86), P(4, -86), P(6, -42), P(16, -42)], fill=yc)
+        if tip == "polis": d.rectangle((*P(-16, -60), *P(16, -54)), fill=(240, 240, 240))
+    # kollar
+    for sx in (-1, 1):
+        lift = kol if sx == 1 else kol * .3
+        d.line([P(sx * 16, -84), P(sx * 26, -64 - 34 * lift), P(sx * 24 + sx * 6 * lift, -46 - 50 * lift)], fill=govde if tip != "natir" else SKIN, width=S_(8), joint="curve")
+        d.ellipse((*P(sx * 24 + sx * 6 * lift - 5, -50 - 50 * lift), *P(sx * 24 + sx * 6 * lift + 5, -40 - 50 * lift)), fill=SKIN)
+    # baş
+    hx, hy = 0, -106
+    if tip == "teyze":
+        d.ellipse((*P(hx - 20, hy - 23), *P(hx + 20, hy + 22)), fill=(150, 60, 110)); d.polygon([P(-20, hy + 4), P(20, hy + 4), P(24, hy + 30), P(-24, hy + 30)], fill=(150, 60, 110))
+        d.ellipse((*P(hx - 12, hy - 14), *P(hx + 12, hy + 15)), fill=SKIN)
+    else: d.ellipse((*P(hx - 15, hy - 17), *P(hx + 15, hy + 17)), fill=SKIN)
+    # gözler + kaşlar + ağız
+    ey = hy - 3; er = 2.6 if ifade != "saskin" else 4
+    for sx in (-1, 1):
+        d.ellipse((*P(sx * 6 - er, ey - er), *P(sx * 6 + er, ey + er)), fill=(30, 26, 24))
+        if ifade == "kizgin": d.line([P(sx * 2, ey - 6), P(sx * 10, ey - 9)], fill=(40, 30, 26), width=S_(2))
+        elif ifade == "uzgun": d.line([P(sx * 2, ey - 9), P(sx * 10, ey - 6)], fill=(40, 30, 26), width=S_(2))
+        else: d.line([P(sx * 3, ey - 8), P(sx * 9, ey - 8)], fill=(40, 30, 26), width=S_(2))
+    my = hy + 9
+    if ifade == "mutlu": d.chord((*P(-6, my - 5), *P(6, my + 5)), 0, 180, fill=(120, 30, 30))
+    elif ifade == "saskin": d.ellipse((*P(-3, my - 3), *P(3, my + 4)), fill=(90, 30, 30))
+    elif ifade == "uzgun": d.arc((*P(-6, my), *P(6, my + 8)), 200, 340, fill=(90, 30, 30), width=S_(2))
+    else: d.line([P(-5, my), P(5, my)], fill=(90, 40, 40), width=S_(2))
+    if tip == "amca":
+        d.line([P(-7, my - 3), P(7, my - 3)], fill=(90, 90, 90), width=S_(4))                                # bıyık
+        d.chord((*P(hx - 17, hy - 24), *P(hx + 17, hy - 2)), 180, 360, fill=(80, 80, 86)); d.rectangle((*P(-4, hy - 13), *P(22, hy - 9)), fill=(80, 80, 86))   # kasket
+    elif tip == "isci": d.chord((*P(hx - 18, hy - 28), *P(hx + 18, hy - 2)), 180, 360, fill=(250, 200, 30)); d.rectangle((*P(-20, hy - 15), *P(20, hy - 11)), fill=(250, 200, 30))
+    elif tip == "polis": d.rectangle((*P(-15, hy - 22), *P(15, hy - 12)), fill=(30, 50, 110)); d.rectangle((*P(-4, hy - 14), *P(20, hy - 10)), fill=(20, 20, 20))
+    elif tip == "hukumdar": d.polygon([P(-12, hy - 15), P(-12, hy - 28), P(-6, hy - 20), P(0, hy - 30), P(6, hy - 20), P(12, hy - 28), P(12, hy - 15)], fill=(240, 190, 50))
+    elif tip == "": d.chord((*P(hx - 15, hy - 19), *P(hx + 15, hy - 2)), 180, 360, fill=(60, 44, 32))
+
+def emote(img, v, x, y, simge="?", a=1., col=YEL, size=60):
+    """karakterin başı üstünde '?' '!' '💡' benzeri işaret (zıplayarak belirir)"""
+    if a <= .01: return
+    p = v.P(x, y); stamp_text(img, simge, p, FA, size, fill=col, alpha=a, scale=.6 + .4 * back(a))
+
+def yakin_yuz(img, ifade="saskin", t=0., a=1., ten=SKIN):
+    """komik süper yakın plan: ekranı dolduran yüz (iri gözler). Kısa ara çekim (0,5–1 sn) için."""
+    if a <= .01: return
+    lay = Image.new("RGBA", img.size, ten + (int(255 * a),)); d = ImageDraw.Draw(lay)
+    cx, cy = W / 2, H * .42; r = W * .2; jit = math.sin(t * 30) * W * .004
+    for sx in (-1, 1):
+        ex = cx + sx * W * .2 + jit
+        d.ellipse((ex - r, cy - r * .9, ex + r, cy + r * .9), fill=(255, 255, 255, int(255 * a)), outline=(40, 30, 26, int(255 * a)), width=int(W * .01))
+        pr = r * (.45 if ifade == "saskin" else .32)
+        d.ellipse((ex - pr, cy - pr, ex + pr, cy + pr), fill=(40, 30, 26, int(255 * a)))
+        by = cy - r * (1.25 if ifade == "saskin" else 1.05)
+        d.line([(ex - r * .9, by + (r * .3 * sx if ifade == "kizgin" else 0)), (ex + r * .9, by - (r * .3 * sx if ifade == "kizgin" else 0))], fill=(60, 40, 30, int(255 * a)), width=int(W * .02))
+    my = H * .66
+    if ifade == "saskin": d.ellipse((cx - W * .08, my - W * .1, cx + W * .08, my + W * .1), fill=(110, 30, 30, int(255 * a)))
+    else: d.chord((cx - W * .18, my - W * .12, cx + W * .18, my + W * .12), 0, 180, fill=(110, 30, 30, int(255 * a)))
+    img.alpha_composite(lay)
+
+def kesit_ac(img, v, x0, x1, y_zemin, derinlik, p, alt_ciz=None):
+    """zemini yarıp altını gösterme geçişi: p 0→1 zemin iki yana açılır, alt_ciz(d, v) altta çizilir"""
+    if p <= 0: return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    h = derinlik * smooth(p)
+    d.rectangle((*v.P(x0, y_zemin), *v.P(x1, y_zemin + h)), fill=(70, 48, 36, 255))
+    if alt_ciz: alt_ciz(d, v)
+    d.rectangle((*v.P(x0, y_zemin - 6), *v.P(x1, y_zemin + 2)), fill=(200, 140, 60, int(255 * min(1, p * 3))))
+    img.alpha_composite(lay)
