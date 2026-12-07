@@ -18,7 +18,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 16 Sümela | 2 |
 | 17 Yerebatan | 2 |
 | 18 Boğaz Köprüsü olmasaydı | 3 |
-| **Sıradaki** | **4 – Ya gerçekleşseydi?** |
+| 19 Dünya dursaydı | 4 |
+| **Sıradaki** | **5 – Sen olsaydın nasıl çözerdin?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
@@ -33,6 +34,7 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 - Büyük dosyaları baştan sona okuma (eski render*.py, transkript). Gerekirse `grep -n` ile ilgili satırı bul.
 - Kare kontrolü: `pipeline.sh pafta ...` ile tek paftada 9 kare. Tek tek kare okuma.
 - Render/ses gibi uzun işleri arka planda çalıştır, bitince tek bildirimle devam et; ara ara yoklama yapma.
+- 3D küre gereken videolarda `infobox/globe3d.py` (ışın izlemeli Dünya küresi) kullan.
 - Teknikler: `videolar/INFOBOX-TEKNIKLERI.md` (HUD, ortada tek kelime altyazı, karakter, kapak kalıbı, konu listesi).
 
 ## Mevcut üretim hattı (bulut)
