@@ -23,6 +23,7 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 21 Kombi | 1 |
 | 22 Mona Lisa | 2 |
 | 23 Soyadı Kanunu | 3 |
+| 24 Galata Kulesi (Sıfırdan Sen Yap) | 2+5 (ara video, sıra değişmedi) |
 | **Sıradaki** | **4 – Ya gerçekleşseydi?** |
 
 ## Değişmez kurallar

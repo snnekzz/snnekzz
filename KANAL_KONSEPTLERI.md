@@ -15,6 +15,11 @@ Slogan: **Merak et, keşfet, öğren.**
 | 4 | Ya gerçekleşseydi? | Varsayımsal bir olayın etkilerini bilimsel temellere dayanarak hikâyeleştir. | Dünya'nın dönüşü aniden dursaydı ne olurdu? |
 | 5 | Sen olsaydın nasıl çözerdin? | İzleyiciyi problemi çözen kişi yap; deneme, engel, yaratıcı çözüm ve başarı döngüsünü canlandır. | Bir adaya denizin altından nasıl su götürürdün? |
 
+### Anlatım kalıbı: SIFIRDAN SEN YAP (kullanıcı onayı 07.12.2026)
+"Nasıl yapıldı?" ve "Sen olsaydın?" konseptlerinde kullanılan sen dili kalıbı: izleyici yapıyı sıfırdan kendisi yapar.
+Akış: sorun → "Diyorsun ki…" → deniyorsun → "Olmuyor" → yeni fikir → çalışıyor → "Tebrikler, …'in yaptığını yaptın / bugüne getirdin" → bugünkü hâli → "Sıradaki yapıyı sen seç" yorum çağrısı.
+Görsel: karakterin üstünde zıplayan "SEN" oku, "Diyorsun ki" konuşma balonu, her "Olmuyor"da kırmızı X. İlk örnek: 24 Galata Kulesi.
+
 2. ve 5. konseptler öncelikli içerik serileri olarak önerilir; bu, diğer üç konseptin kaldırılması anlamına gelmez.
 
 ## Kalıcı anlatım kimliği
