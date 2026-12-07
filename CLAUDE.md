@@ -20,7 +20,8 @@ Her video bitince kullanıcıya **"Sıradaki konseptimiz: …"** diye hatırlat.
 | 18 Boğaz Köprüsü olmasaydı | 3 |
 | 19 Dünya dursaydı | 4 |
 | 20 Haliç zinciri | 5 |
-| **Sıradaki** | **1 – Nasıl çalışır?** |
+| 21 Kombi | 1 |
+| **Sıradaki** | **2 – Nasıl yapıldı?** |
 
 ## Değişmez kurallar
 - Seslendirme ya da başka bir API kredisi harcamadan önce maliyeti bildir ve kullanıcının onayını al.
