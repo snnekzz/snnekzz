@@ -91,3 +91,25 @@ Dayanak: 30 Shorts'un başlık + izlenme listesi, 4 videonun otomatik kareleri (
 2. Her videoda en az 2 **tipli karakter** + tepki (ifade, emoji balonu).
 3. Bir komik yakın plan ara çekimi (0,5–1 sn).
 4. Uygun yerde "zemin altını aç" kesiti.
+
+---
+# InfoBoxTr – 2. inceleme: gerçek 3D kalite (07.12.2026)
+Dayanak: "En Ucuz Kilometre Hangisi?" + kanalın 48 Shorts'u (başlık/izlenme) + 6 videonun otomatik kareleri ("Bu Videolar Nasıl Yapılıyor?" kamera arkası dahil). Video indirilemedi.
+
+## Neden bu kadar kaliteli görünüyor?
+1. **Gerçek 3D sahne (Blender tarzı):** PBR malzeme, güneş + gökyüzü ışığı, yumuşak gölge, alan derinliği (arka plan bulanık), altın saat ışığı. Kamera arkası videosunda "MODEL · DOKU · RENK · RENDER – HER KARE AYRI AYRI", "3.988 final kare (Avrasya)" yazıyor → ~133 sn, 30 fps, kare kare render.
+2. **Röntgen (x-ray) malzeme:** yarı saydam yeşil araba gövdesinin içinde batarya/motor görünüyor.
+3. **Kesit binalar:** ön duvarı alınmış evler, içi ışıklı odalar (kar gecesi, sıcak pencere ışığı).
+4. **Gerçekçi 3D insanlar:** rigli, yürüyen/konuşan karakterler (hazır karakter + hareket kütüphanesi).
+5. **Simülasyon:** kuru havuz duvarından fışkıran su, dalga, tozlar.
+6. **İnşaat makineleri:** tünel açma makinesi, vinç, ekskavatör; parçalar yerine oturuyor.
+7. **Ekran dili:** üst HUD çubuğu + kırmızı uyarı rozetleri ("YASAK · 1.1.2026 !", "+10 TON !"), "!" işaretli nesne uyarısı, kırmızı X, ortada tek kelime altyazı (artık daha küçük, alt-orta), turuncu nesne etiketleri, sonda "TEBRİKLER! + proje adı".
+8. **Konu:** dev yapılar "Sıfırdan İnşa Et" (Avrasya 1,9 M, Yerebatan 1,3 M, Süleymaniye 1,1 M) + günlük hayat karşılaştırmaları ("En ucuz ısınma" 120 B) + kıssa videoları (2 M).
+9. **Dikkat:** InfoBox sen dilini zaten kullanıyor ("Üçüncüsünü Sen Kurdun", "Yerin Sekiz Kat Altına Saklandın") ve Galata (154 B), Sümela, Yerebatan, Derinkuyu, Ayasofya'yı işledi. Bu konulardan ve başlık kalıplarından uzak duracağız.
+
+## Bizde uygulanabilirlik (test edildi)
+- Bulutta **Blender 5.3 (bpy)** kuruldu ve çalışıyor (`uretim-araclari/blender-bulut/test_sahne.py`).
+- Cycles CPU, 16 örnek + gürültü giderme: **540×960'da 3,8 sn/kare**, 1080×1920'de ~23 sn/kare. EEVEE bulutta GPU olmadığı için yavaş (95 sn).
+- 80 sn video ≈ 2.400 kare → yarım çözünürlük + büyütme ile **~2,5 saat arka plan render**. Yazılar (HUD, altyazı, etiket) ib.py ile 3D karelerin üstüne basılır.
+- Kullanıcının PC'sinde (GTX 1050 Ti, EEVEE) aynı sahne çok daha hızlı render edilir.
+- Eksik: hazır 3D insan/araç modelleri (CC0 kütüphaneler için ağ izni gerekebilir); şimdilik sahne nesneleri kodla üretilir.
