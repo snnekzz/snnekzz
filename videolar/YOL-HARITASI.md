@@ -55,3 +55,8 @@ Hedef: izlemeyi seçenler %70+, ortalama %80+ → videolar 40–45 sn, ses 0,0 s
 | Tarih | Video | YouTube | TikTok |
 |---|---|---|---|
 | 27.11.2026 | Nemrut | ✔ (akşam) | ✔ |
+| (28.11–06.12) | İstanbul Boğazı ters akıntı | ✔ (838 izlenme, 07.12) | ? |
+| (28.11–06.12) | Kız Kulesi nasıl yapıldı (kullanıcının kendi foto-gerçekçi kapağıyla) | ✔ (1,6 B, 07.12) | ? |
+
+Durum 07.12.2026 (YouTube Shorts sekmesi): Nemrut 6,2 B · Mısır 3,1 B · Van 2,4 B · Kız Kulesi 1,6 B · Sentinel 1,4 B · Metro 37 gemi 1 B · Boğaz 838 · İnebolu 403 · Kablolar 183.
+Hazır ama yayınlanmamış: Haliç zinciri, Boğaz Köprüsü olmasaydı, Dünya dursaydı, Sümela, Yerebatan, Göbeklitepe, Derinkuyu, Van ikinci balık, Ağrı, Kaliningrad, Süleyman Şah.
