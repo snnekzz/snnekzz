@@ -1,0 +1,2 @@
+# ses zamanları (sn) – otomatik üretildi
+T = {"DONDU": 2.23, "SUBAT": 4.65, "UYAN": 6.69, "KARLAR": 7.79, "FELC": 9.69, "ISKELE": 11.41, "VAPUR": 12.89, "IPTAL": 14.17, "BAK": 15.11, "INAN": 16.59, "BEMBEYAZ": 18.27, "TUNA0": 20.21, "DIY": 29.93, "YURU": 32.0, "YASAK": 33.61, "OLM": 34.53, "Y1621_0": 35.35, "OLDU": 36.59, "Y1621": 38.15, "INSAN": 40.59, "USK": 41.03, "HAL": 43.9, "GAL": 44.99, "GERCEK0": 46.43, "END0": 50.27, "TOTAL": 54.97}

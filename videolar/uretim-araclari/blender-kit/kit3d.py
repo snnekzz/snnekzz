@@ -103,6 +103,12 @@ def mat_kiremit(renk=(.68, .25, .14), ad="kiremit"):
     b.inputs["Roughness"].default_value = .7; return m
 def mat_cim(ad="cim"):
     m = _yeni(ad); _renk_gurultu(m, (.12, .3, .07), (.3, .5, .14), 1.5, .2); _bsdf(m).inputs["Roughness"].default_value = .95; return m
+def mat_kar(ad="kar"):
+    """karla kaplı yüzey: hafif mavimsi beyaz, kabartmalı"""
+    m = _yeni(ad); _renk_gurultu(m, (.78, .82, .9), (.97, .98, 1.), 2.5, .25); _bsdf(m).inputs["Roughness"].default_value = .75; return m
+def mat_buz(ad="buz"):
+    """deniz buzu: beyaz-açık mavi, hafif parlak"""
+    m = _yeni(ad); _renk_gurultu(m, (.62, .78, .9), (.95, .97, 1.), 1.2, .35); _bsdf(m).inputs["Roughness"].default_value = .35; return m
 def mat_duz(renk, ad="duz", puruz=.6, metal=0.):
     m = _yeni(ad); b = _bsdf(m); b.inputs["Base Color"].default_value = (*renk, 1)
     b.inputs["Roughness"].default_value = puruz; b.inputs["Metallic"].default_value = metal; return m
@@ -179,7 +185,7 @@ _M = {}
 def _m(ad, f):
     if ad not in _M: _M[ad] = f()
     return _M[ad]
-def ev(x, y, w=7, d=6, h=8, rot=0., renk=None, kesit=False, ic_isik=False):
+def ev(x, y, w=7, d=6, h=8, rot=0., renk=None, kesit=False, ic_isik=False, cati_m=None, z=0.):
     """pencereli, kiremit çatılı ev. kesit=True: ön duvar yok, içi görünür (InfoBox kesit evleri)"""
     renk = renk or random.choice([(.93, .85, .68), (.88, .62, .45), (.95, .92, .84), (.8, .7, .55)])
     duvar = mat_siva(renk, f"siva{int(renk[0]*100)}{int(renk[1]*100)}")
@@ -194,16 +200,16 @@ def ev(x, y, w=7, d=6, h=8, rot=0., renk=None, kesit=False, ic_isik=False):
             bpy.ops.object.light_add(type="POINT", location=(0, 0, h * .8)); L = bpy.context.object; L.data.energy = 120; L.data.color = (1, .7, .4); parca.append(L)
     else:
         parca.append(pahla(kutu(0, 0, h / 2, w, d, h, duvar), .08))
-        cam_m = _m("cam", lambda: mat_isik((1, .78, .45), 3.) if ic_isik else mat_duz((.05, .06, .08), "pencere", .15))
+        cam_m = _m("cam_isik", lambda: mat_isik((1, .78, .45), 3.)) if ic_isik else _m("cam", lambda: mat_duz((.05, .06, .08), "pencere", .15))
         for kat in range(int(h // 3.2)):
             z = 2. + kat * 3.2
             for k in range(max(1, int(w // 2.6))):
                 xx = -w / 2 + (k + .5) * w / max(1, int(w // 2.6))
                 parca.append(kutu(xx, -d / 2 - .02, z, .9, .1, 1.3, cam_m))
         parca.append(kutu(0, -d / 2 - .03, 1.1, 1.1, .1, 2.2, _m("kapi", lambda: mat_duz((.35, .2, .1), "kapi", .6))))
-    cati = koni(0, 0, h + 1.6, max(w, d) * .78, 3.2, _m("kiremit", mat_kiremit), n=4, rot=math.pi / 4)
+    cati = koni(0, 0, h + 1.6, max(w, d) * .78, 3.2, cati_m or _m("kiremit", mat_kiremit), n=4, rot=math.pi / 4)
     cati.scale = (w / max(w, d), d / max(w, d), 1); parca.append(cati)
-    e = grupla("ev", parca, x, y, 0); e.rotation_euler = (0, 0, rot); return e
+    e = grupla("ev", parca, x, y, z); e.rotation_euler = (0, 0, rot); return e
 def agac(x, y, s=1.):
     g = _m("yaprak", lambda: _yaprak_mat()); k = _m("govde", lambda: mat_duz((.3, .2, .12), "govde", .9))
     p = [silindir(0, 0, 1.5 * s, .25 * s, 3 * s, k, 8)]
@@ -266,6 +272,9 @@ def kamera(yol, hedef_yol=None, lens=45, fstop=2.8):
     for k, p in (hedef_yol or []): anahtar(h, k, loc=p)
     cam.data.dof.use_dof = True; cam.data.dof.focus_object = h; cam.data.dof.aperture_fstop = fstop
     return cam
+def kamera_kes(cam, kare):
+    """kare'den itibaren bu kameraya kes (zaman çizelgesi işareti)"""
+    mk = bpy.context.scene.timeline_markers.new(f"kes{kare}", frame=kare); mk.camera = cam
 def render_kare(kare, dosya):
     sc = bpy.context.scene; sc.frame_set(kare); sc.render.filepath = dosya; bpy.ops.render.render(write_still=True)
 def render_anim():
