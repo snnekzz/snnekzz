@@ -113,3 +113,29 @@ Dayanak: "En Ucuz Kilometre Hangisi?" + kanalın 48 Shorts'u (başlık/izlenme) 
 - 80 sn video ≈ 2.400 kare → yarım çözünürlük + büyütme ile **~2,5 saat arka plan render**. Yazılar (HUD, altyazı, etiket) ib.py ile 3D karelerin üstüne basılır.
 - Kullanıcının PC'sinde (GTX 1050 Ti, EEVEE) aynı sahne çok daha hızlı render edilir.
 - Eksik: hazır 3D insan/araç modelleri (CC0 kütüphaneler için ağ izni gerekebilir); şimdilik sahne nesneleri kodla üretilir.
+
+---
+# 3D Anlattık – 2. inceleme: 3D üretim kalitesi (12.12.2026)
+Dayanak: "Bir mezar nasıl kaleye dönüşür?" (112 B) + son 30 Shorts listesi + 6 videonun otomatik kareleri (kervansaray, fıçı-denizaltı, otopark, metrobüs, köy okulu, yalı). Video indirilemedi.
+
+## Görüntüyü kaliteli yapan şeyler
+1. **Hazır 3D varlık kütüphanesi:** arabalar, otobüs, mobilya, ağaçlar, deve, aslan, martı, fıçı, fener. Hepsi sıfırdan modellenmemiş; low-poly/yarı gerçekçi hazır paketler (düzenli, tutarlı stil).
+2. **Rigli 3D insanlar:** yürüyen, oturan, işaret eden, merdiven çıkan karakterler; aynı modeli farklı renk giysilerle çoğaltıyorlar (yeşil-siyah-mavi-kırmızı Osmanlı askerleri).
+3. **Gerçek gökyüzü (HDRI):** bulutlu mavi gök, yumuşak güneş; arka planda uzak tepeler.
+4. **Doku:** kumtaşı, çatlak toprak, çim, asfalt, tuğla – hepsi gerçek fotoğraf dokusu (PBR).
+5. **Su:** dalgalı, saydam, dipte ışık desenleri (kostik) olan turkuaz su.
+6. **İzometrik kesit:** çatısı/ön duvarı açık oda; içeride mobilya ve insanlar (mahkeme, yalı içi).
+7. **Kuşbakışı plan:** futbol sahası ölçeğiyle "117 M / FUTBOL SAHASI 105 M" karşılaştırması.
+8. **Ekran dili:** ortada tek kelime altyazı (beyaz, siyah kontur), sarı büyük sayı ("20 ARABA", "117 M"), turuncu nesne etiketi ("SAFRA DEPOSU"), "TEBRİKLER".
+9. **Konu:** gündelik hayat yine en güçlü (otopark 1,9 M, metrobüs 1,5 M, köy okulu 1,5 M, hamam 2,6 M); anıtlar düşük (Sümela 53 B, Yerebatan 47 B). Yeni: kervansaray 181 B, mezar→kale 112 B.
+10. **Kopyalamayacağız:** "Bir X nasıl Y'ye dönüşür?" başlık kalıbı ve işledikleri konular onların.
+
+## Bizdeki fark ve kapatma planı
+- Kitimiz (kit3d.py) ışık, malzeme, kesit, kamera tarafında hazır. **Eksik olan: hazır varlıklar + rigli insanlar + HDRI gökyüzü + fotoğraf dokuları.**
+- Bulut sunucusu varlık sitelerine (Poly Haven, Quaternius, Kenney) erişemiyor. Çözüm: **kullanıcı PC'de bir kez indirir, seçilmiş küçük bir paketi GitHub'a (`varliklar/`) yükler**; hem PC hem bulut aynı dosyaları kullanır.
+- Önerilen ücretsiz (CC0, ticari kullanım serbest) kaynaklar:
+  - Quaternius – Ultimate Animated Character Pack / Modular Characters (rigli, yürüme-koşma-oturma-el sallama animasyonlu insanlar)
+  - Kenney – City Kit, Car Kit, Furniture Kit, Nature Kit (araba, bina parçası, mobilya, ağaç)
+  - Poly Haven – HDRI gökyüzü (bulutlu gündüz, kış, gün batımı) + fotoğraf dokuları (tuğla, taş, asfalt, kum, kar)
+  - (İsteğe bağlı) Mixamo – Adobe hesabıyla daha gerçekçi insan + hareket
+- kit3d.py'ye eklenecek: `ithal(dosya)` (GLB/FBX), `insan(tip, hareket)`, `hdri(dosya)`, `doku(ad)` (PBR), `su_kostik()`.
